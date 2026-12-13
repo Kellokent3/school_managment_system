@@ -2,7 +2,6 @@
 PHP School management system developed for schools or small institutes. You can use this to maintain record's related to students, teachers, and other.you can get more project for free on (https://www.github.com/Kellokent3) my email is (scottyedmond1@gmail.com) on phone (+250 794 185 779)
  
 
-
 ## 🥏 Technolgies Used 
   1. PHP (8.1) 
   2. MySQL database  
@@ -23,7 +22,7 @@ PHP School management system developed for schools or small institutes. You can 
   10. Attendence Management
   11. Password reset, Forgot password
   12. Front Page 
-  13. Single login
+  13. Single login 
   14. Dark theme support
   15. Multi-Language Support <small style="color: orange;">(new)</small>
 
@@ -128,12 +127,23 @@ The **Credentials** for default logins are
 | ----:   |  :---------------- | :------: |
 | Admin   | admin@gmail.com    | 12345      |
 | Teacher | teacher@gmail.com  | 12345      |
-| Student | student@gmail.com  | 12345     |
+| Student | student@gmail.com  | 12345      |
 | Owner   | owner@gmail.com    | 12345      |
 
 - Note : **Password for New Teachers and Students:**  
    The default password for newly created teacher and student accounts is set to their **date of birth**.  
    - Example: If the date of birth is **12 July 2000**, the password would be **12072000**.
+
+## Deploying a demo to Render
+
+This project uses PHP and MySQL, so it must run as a web service rather than a static site. The included `Dockerfile` and `render.yaml` let Render build the PHP app and read database settings from environment variables.
+
+1. Create a TiDB Cloud cluster that supports the MySQL protocol, then import `database/_sms.sql` into the `_sms` database.
+2. In TiDB Cloud, allow connections from the outbound IP ranges shown for your Render service. Use TiDB's TLS connection details; the blueprint points PHP at the system CA bundle.
+3. In Render, create a **Blueprint** from this repository and set `DB_HOST`, `DB_USER`, and `DB_PASSWORD` from TiDB Cloud's connection details. The blueprint uses TiDB's default MySQL port, `4000`.
+4. After the first deployment, change the sample account passwords before sharing the URL.
+
+The blueprint uses Render's free web-service plan for a temporary demo. Render's free filesystem is ephemeral: uploaded student photos, notices, notes, and other files can disappear after a restart or redeploy. Do not use this configuration for real school records; production use needs persistent file storage and an appropriate paid hosting plan.
 
 ## ❤️ Contributing
 
@@ -141,6 +151,4 @@ Pull requests are welcome. For major changes, please open an issue first
 to discuss what you would like to change.
 
 Please make sure to update tests as appropriate.
-
-
 
